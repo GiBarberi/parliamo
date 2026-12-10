@@ -4,6 +4,8 @@ Escuela de italiano 100% online con **aula virtual por grupo**: cada grupo tiene
 
 Proyecto de portfolio de **Graciela Barberi** (diseño y desarrollo).
 
+**🌐 Sitio publicado:** https://parliamo-bay.vercel.app/
+
 ## Stack
 
 - [Next.js](https://nextjs.org) 16 (App Router) + React 19 + TypeScript
