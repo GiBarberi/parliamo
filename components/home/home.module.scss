@@ -249,6 +249,15 @@
 }
 
 // ---------- Hero ----------
+.heroFondo {
+  background-color: $fondo;
+  background-image:
+    radial-gradient(circle at 78% 42%, rgba(29, 78, 216, 0.14) 0, rgba(29, 78, 216, 0) 34%),
+    radial-gradient(circle at 92% 78%, rgba(126, 240, 194, 0.28) 0, rgba(126, 240, 194, 0) 30%),
+    radial-gradient($borde-fuerte 1.2px, transparent 1.2px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+}
+
 .hero {
   @include contenedor;
   @include grilla(480px);
@@ -714,12 +723,59 @@
 }
 
 .foto {
+  display: block;
+  width: 100%;
+  height: auto;
   aspect-ratio: 4 / 3;
+  object-fit: cover;
   background: #DCE4F0;
-  display: grid;
-  place-items: center;
-  font-size: 14px;
-  color: $tinta-suave;
+}
+
+// ---------- Foto de una clase ----------
+.fotoClase {
+  position: relative;
+  min-height: 560px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: $tinta;
+}
+
+.fotoClaseImagen {
+  object-fit: cover;
+  object-position: 70% 50%;
+}
+
+.fotoClaseContenido {
+  @include contenedor;
+  position: relative;
+  width: 100%;
+  padding-block: 48px;
+}
+
+.fotoClaseTarjeta {
+  max-width: 520px;
+  background: $fondo;
+  border-radius: 24px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 24px 60px rgba(11, 31, 58, 0.25);
+
+  p {
+    margin: 0;
+    font-size: 16px;
+    color: $tinta-suave;
+  }
+}
+
+.fotoClaseTitulo {
+  margin: 0;
+  font-size: clamp(28px, 3vw, 38px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 800;
 }
 
 .docenteTexto {

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import s from "./home.module.scss";
 import {
   funciones, menuAula, semana, tareas, habilidades, pasos, niveles, especiales,
@@ -42,6 +43,27 @@ export function Funciones() {
   );
 }
 
+export function FotoClase() {
+  return (
+    <section className={s.fotoClase} aria-labelledby="titulo-foto-clase">
+      <Image
+        src="/img/clase-en-casa.webp"
+        alt="Alumna con auriculares hablando con su grupo por videollamada desde su casa"
+        fill
+        sizes="100vw"
+        className={s.fotoClaseImagen}
+      />
+      <div className={s.fotoClaseContenido}>
+        <div className={s.fotoClaseTarjeta}>
+          <span className={s.etiqueta}>Así se vive una clase</span>
+          <h2 id="titulo-foto-clase" className={s.fotoClaseTitulo}>Italiano de verdad, <br />desde tu casa.</h2>
+          <p>Auriculares, tu grupo y una docente nativa. Noventa minutos hablando, escuchando y riéndose en italiano.</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function AulaVirtual() {
   return (
     <section id="aula" className={s.bandaOscura} aria-labelledby="titulo-aula">
@@ -55,7 +77,7 @@ export function AulaVirtual() {
               sola pantalla.
             </p>
           </div>
-          <a href="#empezar" className={`${s.boton} ${s.botonMenta}`}>Ver una demo del aula</a>
+          <a href="/plataforma" className={`${s.boton} ${s.botonMenta}`}>Ver una demo del aula</a>
         </div>
 
         <div className={s.dashboard}>
@@ -190,12 +212,20 @@ export function Docentes() {
         </div>
         <div className={s.grilla3}>
           {docentes.map((d) => (
-            <article key={d.foto} className={s.docente}>
-              <div className={s.foto} role="img" aria-label={`Espacio para la ${d.foto.toLowerCase()}`}>{d.foto}</div>
+            <article key={d.nombre} className={s.docente}>
+              <Image
+                src={d.foto}
+                alt={`Retrato de ${d.nombre}`}
+                width={864}
+                height={1152}
+                sizes="(min-width: 1024px) 400px, 100vw"
+                className={s.foto}
+                style={{ objectPosition: d.encuadre }}
+              />
               <div className={s.docenteTexto}>
                 <h3>{d.nombre}</h3>
                 <span className={s.destacadoTexto}>{d.niveles}</span>
-                <p className={s.pasoTexto}>[Breve presentación: de dónde es, experiencia y qué enseña.]</p>
+                <p className={s.pasoTexto}>{d.bio}</p>
               </div>
             </article>
           ))}
@@ -240,20 +270,6 @@ export function PreguntasFrecuentes() {
             <p>{q.a}</p>
           </details>
         ))}
-      </div>
-    </section>
-  );
-}
-
-export function Cierre() {
-  return (
-    <section className={s.seccion} aria-labelledby="titulo-cierre">
-      <div className={s.cta}>
-        <div className={s.encabezadoSeccion}>
-          <h2 id="titulo-cierre" className={s.h2}>Tu primera clase es gratis.</h2>
-          <p>Hacé la prueba de nivel en 20 minutos y te sumamos a una clase de tu grupo.</p>
-        </div>
-        <a href="#empezar" className={`${s.boton} ${s.botonBlanco}`}>Hacer la prueba de nivel</a>
       </div>
     </section>
   );

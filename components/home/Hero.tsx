@@ -2,6 +2,7 @@ import s from "./home.module.scss";
 
 export default function Hero() {
   return (
+    <div className={s.heroFondo}>
     <section className={s.hero} aria-labelledby="titulo-principal">
       <div className={s.heroTexto}>
         <span className={s.pildora}>Escuela de italiano 100% online · clases en vivo</span>
@@ -55,5 +56,6 @@ export default function Hero() {
         </div>
       </div>
     </section>
+    </div>
   );
 }

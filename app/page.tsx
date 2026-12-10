@@ -2,7 +2,7 @@ import Header from "@/components/home/Header";
 import Hero from "@/components/home/Hero";
 import {
   Integraciones, Funciones, AulaVirtual, Pasos, Cursos, Modalidades,
-  Docentes, Precios, PreguntasFrecuentes, Cierre, Footer,
+  Docentes, Precios, PreguntasFrecuentes, Footer, FotoClase,
 } from "@/components/home/Secciones";
 
 export default function Home() {
@@ -13,6 +13,7 @@ export default function Home() {
         <Hero />
         <Integraciones />
         <Funciones />
+        <FotoClase />
         <AulaVirtual />
         <Pasos />
         <Cursos />
@@ -20,7 +21,6 @@ export default function Home() {
         <Docentes />
         <Precios />
         <PreguntasFrecuentes />
-        <Cierre />
       </main>
       <Footer />
     </>

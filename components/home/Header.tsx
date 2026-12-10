@@ -18,7 +18,7 @@ export default function Header() {
   return (
     <header className={s.header}>
       <div className={s.headerInterior}>
-        <a href="/" className={s.marca} aria-label="Parliamo, inicio">
+        <a href="/" className={s.marca}>
           <span className={s.marcaIcono} aria-hidden="true">P</span>
           Parliamo
         </a>

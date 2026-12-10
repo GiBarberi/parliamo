@@ -54,15 +54,33 @@ export const modalidades = [
 ];
 
 export const docentes = [
-  { nombre: "[NOMBRE DOCENTE]", niveles: "Niveles A1 y A2", foto: "Foto docente 1" },
-  { nombre: "[NOMBRE DOCENTE]", niveles: "Niveles B1 y B2 · CILS", foto: "Foto docente 2" },
-  { nombre: "[NOMBRE DOCENTE]", niveles: "Niveles C1 y C2 · Empresas", foto: "Foto docente 3" },
+  {
+    nombre: "Matteo Conti",
+    niveles: "Niveles A1 – A2 (Principiante y Elemental)",
+    foto: "/img/docente-matteo.webp",
+    encuadre: "50% 20%",
+    bio: "Originario de Bolonia, Matteo se especializa en sentar bases sólidas de pronunciación y gramática cotidiana desde la primera clase. Sus lecciones dinámicas y estructuradas están pensadas para quienes empiezan desde cero o buscan ganar confianza para viajar y desenvolverse en situaciones reales.",
+  },
+  {
+    nombre: "Giulia Marchetti",
+    niveles: "Niveles A1 – A2 (Principiante y Elemental)",
+    foto: "/img/docente-giulia.webp",
+    encuadre: "50% 38%",
+    bio: "Nacida en Florencia y apasionada por el cine y la cultura contemporánea italiana, Giulia ayuda a sus estudiantes a dar el salto hacia la fluidez natural. Enfoca sus clases en conversación práctica, expresiones idiomáticas y comprensión auditiva para que dejes de traducir mentalmente al hablar.",
+  },
+  {
+    nombre: "Lorenzo Bellini",
+    niveles: "Niveles C1 – C2 (Avanzado y Maestría)",
+    foto: "/img/docente-lorenzo.webp",
+    encuadre: "50% 17%",
+    bio: "Con más de 15 años de experiencia docente en Milán, Lorenzo acompaña a alumnos avanzados en el perfeccionamiento estilístico, el italiano profesional y la preparación para certificaciones oficiales (CILS y CELI). Sus encuentros combinan literatura, actualidad y debate profundo para alcanzar un dominio nativo.",
+  },
 ];
 
 export const planes = [
-  { nombre: "Grupal", precio: "[PRECIO]", unidad: "/ mes", items: ["2 clases en vivo por semana", "Aula del grupo con link fijo", "Grabaciones y material", "Tareas con corrección"], cta: "Elegir Grupal", destacado: false },
-  { nombre: "Grupal + tutorías", precio: "[PRECIO]", unidad: "/ mes", items: ["Todo lo del plan Grupal", "2 tutorías individuales al mes", "Chat directo con tu docente", "Preparación de exámenes"], cta: "Elegir este plan", destacado: true },
-  { nombre: "Individual", precio: "[PRECIO]", unidad: "/ clase", items: ["Horario a tu medida", "Aula personal", "Plan de estudio propio", "Ideal para viajes o trabajo"], cta: "Elegir Individual", destacado: false },
+  { nombre: "Grupal", precio: "$85.000", unidad: "/ mes", items: ["2 clases en vivo por semana", "Aula del grupo con link fijo", "Grabaciones y material", "Tareas con corrección"], cta: "Elegir Grupal", destacado: false },
+  { nombre: "Grupal + tutorías", precio: "$120.000", unidad: "/ mes", items: ["Todo lo del plan Grupal", "2 tutorías individuales al mes", "Chat directo con tu docente", "Preparación de exámenes"], cta: "Elegir este plan", destacado: true },
+  { nombre: "Individual", precio: "$150.000", unidad: "/ clase", items: ["Horario a tu medida", "Aula personal", "Plan de estudio propio", "Ideal para viajes o trabajo"], cta: "Elegir Individual", destacado: false },
 ];
 
 export const faq = [
