@@ -3,10 +3,12 @@
 import Link from "next/link";
 import { useState } from "react";
 import Shell from "@/components/plataforma/Shell";
+import { useDemo } from "@/components/plataforma/Demo";
 import { reprogramar as r } from "@/lib/plataforma";
 import s from "@/components/plataforma/plataforma.module.scss";
 
 export default function Reprogramar() {
+  const { set } = useDemo();
   const [dia, setDia] = useState("lun14");
   const [hora, setHora] = useState("18:00");
   const [estado, setEstado] = useState<"elegir" | "movida" | "cancelada">("elegir");
@@ -104,7 +106,7 @@ export default function Reprogramar() {
         <button type="button" className={`${s.botonGrande} ${s.botonAzul}`} onClick={() => setEstado("movida")}>
           Pasar al {textoNuevo}
         </button>
-        <button type="button" className={s.botonTextoRojo} onClick={() => setEstado("cancelada")}>
+        <button type="button" className={s.botonTextoRojo} onClick={() => { set((e) => ({ ajustes: { ...e.ajustes, credito: true } })); setEstado("cancelada"); }}>
           Cancelar la clase sin reprogramar
         </button>
       </div>

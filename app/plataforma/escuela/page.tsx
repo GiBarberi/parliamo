@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Shell from "@/components/plataforma/Shell";
 import { escuela } from "@/lib/plataforma";
 import s from "@/components/plataforma/plataforma.module.scss";
@@ -13,8 +14,8 @@ export default function PanelEscuela() {
           <h1 className={s.titulo}>Panel general</h1>
         </div>
         <div className={s.acciones}>
-          <button type="button" className={s.boton}>Exportar reporte</button>
-          <button type="button" className={`${s.boton} ${s.botonAzul}`}>+ Nuevo grupo</button>
+          <Link href="/plataforma/escuela/reportes" className={s.boton}>Ver reportes</Link>
+          <Link href="/plataforma/escuela/grupos" className={`${s.boton} ${s.botonAzul}`}>+ Nuevo grupo</Link>
         </div>
       </header>
 
@@ -32,7 +33,7 @@ export default function PanelEscuela() {
         <section className={s.tarjeta} aria-labelledby="t-grupos">
           <div className={s.tarjetaTitulo}>
             <h2 id="t-grupos">Grupos activos</h2>
-            <a href="#">Ver los 24</a>
+            <Link href="/plataforma/escuela/grupos">Ver todos</Link>
           </div>
           <div className={s.tablaScroll} tabIndex={0} role="region" aria-label="Tabla de grupos activos">
             <table className={s.tabla}>
@@ -84,7 +85,7 @@ export default function PanelEscuela() {
                   <strong>{p.t}</strong>
                   <small>{p.d}</small>
                 </div>
-                <a href="#">{p.a}</a>
+                <Link href={p.href}>{p.a}</Link>
               </div>
             ))}
           </section>

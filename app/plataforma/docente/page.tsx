@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import Shell from "@/components/plataforma/Shell";
 import { docente } from "@/lib/plataforma";
@@ -28,9 +29,8 @@ export default function InicioDocente() {
           <h1 className={s.titulo}>Buongiorno, {docente.nombre}</h1>
         </div>
         <div className={s.acciones}>
-          <button type="button" className={s.boton}>+ Aviso al grupo</button>
-          <button type="button" className={s.boton}>+ Nueva tarea</button>
-          <span className={s.avatar} aria-hidden="true">{docente.iniciales}</span>
+          <Link href="/plataforma/docente/grupos" className={s.boton}>+ Aviso al grupo</Link>
+          <Link href="/plataforma/docente/tareas" className={s.boton}>+ Nueva tarea</Link>
         </div>
       </header>
 
@@ -72,9 +72,9 @@ export default function InicioDocente() {
               </li>
             ))}
           </ul>
-          <button type="button" className={`${s.boton} ${s.botonOscuro}`} style={{ marginTop: "auto" }}>
+          <Link href="/plataforma/docente/correccion" className={`${s.boton} ${s.botonOscuro}`} style={{ marginTop: "auto" }}>
             Abrir bandeja de corrección
-          </button>
+          </Link>
         </section>
 
         <section className={s.tarjeta} aria-labelledby="t-pedidos">

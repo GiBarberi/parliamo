@@ -37,8 +37,11 @@ npm run build      # build de producción
 ## Hoja de ruta
 
 - [x] Home completa (dirección visual "Campus digital")
-- [x] Plataforma interna (demo en `/plataforma`): inicio del alumno, reprogramar clase, inicio del docente y panel de la escuela
-- [ ] Resto de pantallas internas: calendario, corrección, grabaciones, materiales, pagos
+- [x] Plataforma interna completa (demo en `/plataforma`) con login simulado (email, Google y Microsoft), recuperación de contraseña y rutas protegidas por rol
+  - Alumno: clases, reprogramar, grabaciones, materiales, tareas con grabación de audio, progreso, mensajes, certificados, pagos y perfil
+  - Docente: grupos, calendario, asistencia, planificación, tareas, corrección, calificaciones (exportables), mensajes, grabaciones y disponibilidad
+  - Escuela: cursos, grupos, inscripciones, personas, cobros, calendario escolar, comunicaciones, contenidos, certificados, reportes y configuración
+  - Cuentas de prueba: `sofia@parliamo.com`, `giulia@parliamo.com`, `escuela@parliamo.com` · contraseña `parliamo`
 - [ ] Páginas internas: cursos, docentes, precios, inscripción
 - [ ] Imágenes propias
 - [ ] Login de alumnos y docentes

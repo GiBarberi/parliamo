@@ -1471,3 +1471,403 @@ $movil: 960px;
     transition: none;
   }
 }
+
+// ---------- Sesión, barra superior y desplegables ----------
+.alumno {
+  --rol: #{$azul};
+}
+
+.cargando {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  background: $fondo-app;
+  color: $gris;
+  font-weight: 700;
+}
+
+.textoGrande .principal {
+  zoom: 1.12;
+}
+
+.aviso button {
+  font: inherit;
+  font-weight: 800;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: $tinta;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.salirLateral {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: $texto-lateral;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: $radio-chico;
+  padding: 10px;
+  cursor: pointer;
+
+  &:hover {
+    background: $tinta-lateral;
+    color: $fondo;
+  }
+}
+
+.lateralPie + .salirLateral {
+  margin-top: 0;
+}
+
+.lateral > nav + .salirLateral {
+  margin-top: auto;
+}
+
+.barraSuperior {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: -8px;
+}
+
+.desplegableCaja {
+  position: relative;
+}
+
+.iconoBoton {
+  font: inherit;
+  width: 44px;
+  height: 44px;
+  border-radius: $radio-chico;
+  background: $fondo;
+  border: 1px solid #E2E8F0;
+  display: grid;
+  place-items: center;
+  position: relative;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.punto {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #EF4444;
+  border: 2px solid $fondo;
+}
+
+.usuarioBoton {
+  font: inherit;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: $fondo;
+  border: 1px solid #E2E8F0;
+  border-radius: 999px;
+  padding: 4px 14px 4px 4px;
+  cursor: pointer;
+  color: $tinta;
+
+  .avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 13px;
+  }
+}
+
+.usuarioNombre {
+  font-size: 14px;
+  font-weight: 700;
+
+  @media (max-width: 520px) {
+    display: none;
+  }
+}
+
+.desplegable {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: min(360px, calc(100vw - 40px));
+  background: $fondo;
+  border: 1px solid $borde;
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(11, 31, 58, 0.18);
+  z-index: 30;
+  padding: 8px;
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    padding: 10px 12px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 13px;
+
+    strong {
+      font-size: 14px;
+    }
+
+    span {
+      color: $tinta-suave;
+    }
+
+    small {
+      color: $gris;
+    }
+  }
+}
+
+.noLeida {
+  background: $azul-claro;
+  margin-bottom: 4px;
+}
+
+.desplegableTitulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+
+  button {
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    color: $azul;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+}
+
+.desplegableChico {
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+
+  a,
+  button {
+    font: inherit;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: $tinta;
+    background: none;
+    border: 0;
+    cursor: pointer;
+
+    &:hover {
+      background: $fondo-suave;
+    }
+  }
+
+  button {
+    color: #B91C1C;
+  }
+}
+
+.usuarioDatos {
+  padding: 10px 12px 12px;
+  border-bottom: 1px solid $borde;
+  margin-bottom: 6px;
+  display: flex;
+  flex-direction: column;
+
+  span {
+    font-size: 13px;
+    color: $gris;
+  }
+}
+
+// ---------- Ingreso ----------
+.ingreso {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background: $fondo;
+
+  @media (min-width: 1000px) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+}
+
+.ingresoMarca {
+  display: none;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 10%, rgba(126, 240, 194, 0.28), transparent 40%),
+    radial-gradient(circle at 10% 90%, rgba(29, 78, 216, 0.4), transparent 45%),
+    $tinta;
+  color: $fondo;
+  padding: 48px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+
+  @media (min-width: 1000px) {
+    display: flex;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 40px;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    max-width: 480px;
+  }
+
+  p {
+    margin: 0;
+    color: $texto-invertido;
+    max-width: 440px;
+  }
+}
+
+.ingresoFoto {
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  position: relative;
+  max-width: 560px;
+}
+
+.ingresoForm {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 24px;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  gap: 18px;
+
+  h1 {
+    margin: 0;
+    font-size: 32px;
+    letter-spacing: -0.02em;
+  }
+
+  .logo {
+    color: $tinta;
+  }
+
+  .logoMarca {
+    background: $tinta;
+    color: $fondo;
+  }
+}
+
+.botonSocial {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  border-radius: $radio-chico;
+  border: 1px solid $borde-fuerte;
+  background: $fondo;
+  color: $tinta;
+  cursor: pointer;
+  width: 100%;
+
+  &:hover {
+    background: $fondo-suave;
+  }
+}
+
+.separador {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: $gris;
+
+  &::before,
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: $borde;
+  }
+}
+
+.error {
+  margin: 0;
+  background: #FEF2F2;
+  color: #B91C1C;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cuentasDemo {
+  border: 1px dashed $borde-fuerte;
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  color: $tinta-suave;
+
+  button {
+    font: inherit;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    border: 0;
+    background: $fondo-suave;
+    border-radius: 10px;
+    padding: 10px 12px;
+    cursor: pointer;
+    color: $tinta;
+
+    span {
+      color: $gris;
+    }
+  }
+}
+
+.fila2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  flex-wrap: wrap;
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  a {
+    color: $azul;
+    font-weight: 700;
+  }
+}

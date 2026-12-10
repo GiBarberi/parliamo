@@ -1,0 +1,685 @@
+@use "../../styles/tokens" as *;
+
+.pestanas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: #E9EEF5;
+  padding: 5px;
+  border-radius: 14px;
+  align-self: flex-start;
+
+  button {
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    border: 0;
+    background: transparent;
+    color: $tinta-suave;
+    padding: 9px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  span {
+    font-size: 12px;
+    background: $fondo;
+    border-radius: 999px;
+    padding: 1px 7px;
+  }
+}
+
+.pestanaActiva,
+.pestanas .pestanaActiva {
+  background: $fondo;
+  color: $tinta;
+  box-shadow: 0 1px 3px rgba(11, 31, 58, 0.12);
+}
+
+.modal {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  border: 0;
+  border-radius: 22px;
+  padding: 0;
+  color: $tinta;
+  box-shadow: 0 30px 80px rgba(11, 31, 58, 0.35);
+
+  &::backdrop {
+    background: rgba(11, 31, 58, 0.5);
+  }
+}
+
+.modalCabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 24px 0;
+
+  h2 {
+    margin: 0;
+    font-size: 20px;
+  }
+
+  button {
+    font: inherit;
+    border: 0;
+    background: #F1F4F8;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+}
+
+.modalCuerpo {
+  padding: 18px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modalPie {
+  padding: 0 24px 22px;
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  input,
+  select,
+  textarea {
+    font: inherit;
+    font-size: 15px;
+    width: 100%;
+    border: 1px solid $borde-fuerte;
+    border-radius: $radio-chico;
+    padding: 12px 14px;
+    background: $fondo;
+    color: $tinta;
+  }
+
+  textarea {
+    min-height: 110px;
+    resize: vertical;
+  }
+
+  small {
+    font-size: 12px;
+    color: $gris;
+  }
+}
+
+.fila {
+  display: grid;
+  gap: 14px;
+
+  @media (min-width: 640px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.interruptor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid #EDF0F5;
+  cursor: pointer;
+  position: relative;
+
+  span {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  strong {
+    font-size: 15px;
+  }
+
+  small {
+    font-size: 13px;
+    color: $gris;
+  }
+
+  input {
+    position: absolute;
+    opacity: 0;
+    width: 44px;
+    height: 26px;
+    right: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  i {
+    flex-shrink: 0;
+    width: 44px;
+    height: 26px;
+    border-radius: 999px;
+    background: $borde-fuerte;
+    position: relative;
+    transition: background 0.15s;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: $fondo;
+      transition: transform 0.15s;
+    }
+  }
+
+  input:checked + i {
+    background: $azul;
+
+    &::after {
+      transform: translateX(18px);
+    }
+  }
+
+  input:focus-visible + i {
+    outline: 3px solid $azul;
+    outline-offset: 2px;
+  }
+}
+
+.vacio {
+  text-align: center;
+  padding: 32px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+
+  span {
+    font-size: 34px;
+  }
+
+  strong {
+    font-size: 16px;
+  }
+
+  p {
+    margin: 0;
+    font-size: 14px;
+    color: $gris;
+    max-width: 340px;
+  }
+}
+
+.barrasH {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  li {
+    display: grid;
+    grid-template-columns: minmax(90px, 140px) 1fr 52px;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+  }
+
+  b {
+    text-align: right;
+  }
+}
+
+// ---------- Utilidades de pantallas ----------
+.grilla2 {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+
+  @media (min-width: 1100px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.grillaAuto {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+}
+
+.lateralYContenido {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+
+  @media (min-width: 1100px) {
+    grid-template-columns: 320px minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.fichaLinea {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid $borde;
+  border-radius: 14px;
+  background: $fondo;
+  flex-wrap: wrap;
+}
+
+.fichaIcono {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: $azul-claro;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.fichaTexto {
+  flex: 1;
+  min-width: 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  strong {
+    font-size: 15px;
+  }
+
+  span {
+    font-size: 13px;
+    color: $gris;
+  }
+}
+
+.botonChico {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  border-radius: 10px;
+  padding: 8px 12px;
+  border: 1px solid $borde-fuerte;
+  background: $fondo;
+  color: $tinta;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.botonChicoAzul {
+  @extend .botonChico;
+  background: $azul;
+  border-color: $azul;
+  color: $fondo;
+}
+
+.botonChicoVerde {
+  @extend .botonChico;
+  background: #D1FAE5;
+  border-color: #D1FAE5;
+  color: #065F46;
+}
+
+.texto {
+  margin: 0;
+  font-size: 14px;
+  color: $tinta-suave;
+  line-height: 1.55;
+}
+
+.buscador {
+  font: inherit;
+  font-size: 15px;
+  border: 1px solid $borde-fuerte;
+  border-radius: $radio-chico;
+  padding: 11px 14px;
+  background: $fondo;
+  min-width: min(100%, 280px);
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+// ---------- Calendario semanal ----------
+.semana {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+
+  @media (min-width: 760px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @media (min-width: 1200px) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.dia {
+  background: $fondo;
+  border: 1px solid $borde;
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 150px;
+}
+
+.diaHoy {
+  border-color: $azul;
+  box-shadow: 0 0 0 2px $azul-claro;
+}
+
+.diaTitulo {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 800;
+  color: $gris;
+
+  b {
+    font-size: 18px;
+    color: $tinta;
+  }
+}
+
+.evento {
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: $azul-claro;
+  border-left: 4px solid $azul;
+
+  strong {
+    font-size: 13px;
+  }
+
+  span {
+    color: $tinta-suave;
+  }
+}
+
+.eventoIndividual {
+  background: #ECFDF5;
+  border-left-color: #10B981;
+}
+
+.eventoPasado {
+  background: #F1F4F8;
+  border-left-color: $borde-fuerte;
+}
+
+// ---------- Chat ----------
+.chat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background: $fondo;
+  border: 1px solid $borde;
+  border-radius: $radio;
+  overflow: hidden;
+  min-height: 560px;
+
+  @media (min-width: 900px) {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+}
+
+.chatLista {
+  border-right: 1px solid $borde;
+  display: flex;
+  flex-direction: column;
+
+  button {
+    font: inherit;
+    text-align: left;
+    border: 0;
+    border-bottom: 1px solid #F1F4F8;
+    background: $fondo;
+    padding: 14px 16px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    cursor: pointer;
+    color: $tinta;
+  }
+
+  span:last-child {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  small {
+    color: $gris;
+    font-size: 12px;
+  }
+}
+
+.chatActivo,
+.chatLista .chatActivo {
+  background: $azul-claro;
+}
+
+.inicialesChat {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: $tinta;
+  color: $fondo;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.chatHilo {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.chatCabecera {
+  padding: 14px 18px;
+  border-bottom: 1px solid $borde;
+  font-weight: 800;
+}
+
+.chatMensajes {
+  flex: 1;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  max-height: 460px;
+  background: #FAFBFD;
+}
+
+.burbuja {
+  max-width: 78%;
+  padding: 10px 14px;
+  border-radius: 16px 16px 16px 4px;
+  background: $fondo;
+  border: 1px solid $borde;
+  font-size: 14px;
+  align-self: flex-start;
+
+  small {
+    display: block;
+    font-size: 11px;
+    color: $gris;
+    margin-top: 4px;
+  }
+
+  b {
+    display: block;
+    font-size: 12px;
+    color: $azul;
+  }
+}
+
+.burbujaMia {
+  align-self: flex-end;
+  background: $azul;
+  border-color: $azul;
+  color: $fondo;
+  border-radius: 16px 16px 4px 16px;
+
+  small {
+    color: #C9D6EA;
+  }
+}
+
+.chatForm {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid $borde;
+
+  input {
+    font: inherit;
+    flex: 1;
+    min-width: 0;
+    border: 1px solid $borde-fuerte;
+    border-radius: $radio-chico;
+    padding: 11px 14px;
+  }
+}
+
+// ---------- Grabadora de audio ----------
+.grabadora {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px;
+  border-radius: 14px;
+  background: $fondo-suave;
+  border: 1px dashed $borde-fuerte;
+}
+
+.grabando {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #EF4444;
+  animation: latido 1s infinite;
+}
+
+@keyframes latido {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.disponibilidad {
+  border-collapse: separate;
+  border-spacing: 6px;
+  width: 100%;
+  min-width: 560px;
+
+  th {
+    font-size: 13px;
+    color: $gris;
+    font-weight: 800;
+  }
+
+  button {
+    font: inherit;
+    width: 100%;
+    min-height: 38px;
+    border-radius: 10px;
+    border: 1px solid $borde;
+    background: $fondo;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    color: $gris;
+  }
+
+  .libre {
+    background: #D1FAE5;
+    border-color: #A7F3D0;
+    color: #065F46;
+  }
+}
+
+.certificado {
+  border-radius: 18px;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(126, 240, 194, 0.35), transparent 40%),
+    $tinta;
+  color: $fondo;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  span {
+    color: #B9C6D8;
+    font-size: 13px;
+  }
+
+  strong {
+    font-size: 22px;
+  }
+}
+
+.listaSimple {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #F1F4F8;
+    font-size: 14px;
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grabando {
+    animation: none;
+  }
+}

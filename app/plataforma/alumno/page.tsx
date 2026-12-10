@@ -14,7 +14,6 @@ export default function InicioAlumno() {
           <span className={s.fecha}>Jueves 10 de diciembre · Buenos Aires (GMT-3)</span>
           <h1 className={s.titulo}>Ciao, {alumno.nombre} 👋</h1>
         </div>
-        <span className={s.avatar} aria-hidden="true">{alumno.iniciales}</span>
       </header>
 
       <section className={s.proxima} aria-labelledby="proxima-titulo">
