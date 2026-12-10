@@ -1,0 +1,39 @@
+// Tokens de diseño de Parliamo · dirección "Campus digital"
+$tinta: #0B1F3A;
+$tinta-suave: #3A4A5F;
+$gris: #5B6B80;
+$azul: #1D4ED8;
+$azul-claro: #EAF0FF;
+$menta: #7EF0C2;
+$verde-ok: #15803D;
+$rojo-alerta: #B4232C;
+$fondo: #FFFFFF;
+$fondo-suave: #F7F9FC;
+$superficie: #F3F6FB;
+$borde: #E6EAF0;
+$borde-fuerte: #D5DCE6;
+$texto-invertido: #B9C6D8;
+
+$fuente: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+$ancho-max: 1248px;
+$radio: 20px;
+$radio-chico: 12px;
+
+@mixin contenedor {
+  max-width: $ancho-max;
+  margin: 0 auto;
+  padding-inline: 24px;
+}
+
+@mixin titulo-seccion {
+  margin: 0;
+  font-size: clamp(32px, 3.6vw, 46px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+
+@mixin grilla($min) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, $min), 1fr));
+}
