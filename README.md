@@ -37,7 +37,8 @@ npm run build      # build de producción
 ## Hoja de ruta
 
 - [x] Home completa (dirección visual "Campus digital")
-- [ ] "Mi aula": panel del alumno (próxima clase, materiales, tareas, grabaciones, progreso)
+- [x] Plataforma interna (demo en `/plataforma`): inicio del alumno, reprogramar clase, inicio del docente y panel de la escuela
+- [ ] Resto de pantallas internas: calendario, corrección, grabaciones, materiales, pagos
 - [ ] Páginas internas: cursos, docentes, precios, inscripción
 - [ ] Imágenes propias
 - [ ] Login de alumnos y docentes

@@ -43,7 +43,7 @@ export default function Header() {
             ))}
           </nav>
           <div className={s.navAcciones}>
-            <a href="#aula" className={s.linkAula} onClick={cerrar}>Ingresar a mi aula</a>
+            <a href="/plataforma" className={s.linkAula} onClick={cerrar}>Ingresar a mi aula</a>
             <a href="#empezar" className={`${s.boton} ${s.botonAzul}`} onClick={cerrar}>Prueba de nivel gratis</a>
           </div>
         </div>

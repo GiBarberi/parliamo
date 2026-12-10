@@ -1,0 +1,1473 @@
+@use "../../styles/tokens" as *;
+
+// ---------- Colores propios de la plataforma ----------
+$fondo-app: #F4F7FB;
+$tinta-lateral: #13294A;
+$texto-lateral: #C9D6EA;
+$verde-claro: #D1FAE5;
+$verde-oscuro: #065F46;
+$ambar-claro: #FEF3C7;
+$ambar-oscuro: #92400E;
+$rojo-claro: #FEE2E2;
+$naranja-claro: #FDE7C8;
+$naranja-oscuro: #7A3E00;
+$violeta-claro: #EDE9FE;
+$violeta: #5B21B6;
+$movil: 960px;
+
+@mixin tarjeta {
+  background: $fondo;
+  border: 1px solid $borde;
+  border-radius: $radio;
+  padding: 22px 24px;
+}
+
+@mixin chip($bg, $color) {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: $bg;
+  color: $color;
+  white-space: nowrap;
+}
+
+// ---------- Estructura ----------
+.shell {
+  min-height: 100vh;
+  background: $fondo-app;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto 1fr;
+
+  @media (min-width: $movil) {
+    grid-template-columns: 248px 1fr;
+    grid-template-rows: auto 1fr;
+  }
+}
+
+.aviso {
+  grid-column: 1 / -1;
+  background: $menta;
+  color: $tinta;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  padding: 8px 16px;
+
+  a {
+    font-weight: 800;
+  }
+}
+
+.barraMovil {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: $tinta;
+  color: $fondo;
+  padding: 14px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+
+  @media (min-width: $movil) {
+    display: none;
+  }
+}
+
+.botonMenu {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: $fondo;
+  background: $tinta-lateral;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: $fondo;
+  text-decoration: none;
+}
+
+.logoMarca {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: $menta;
+  color: $tinta;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+}
+
+.lateral {
+  display: none;
+  background: $tinta;
+  color: $fondo;
+  padding: 28px 18px;
+  flex-direction: column;
+  gap: 28px;
+
+  @media (min-width: $movil) {
+    display: flex;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+}
+
+.lateralAbierto {
+  display: flex;
+
+  @media (max-width: $movil - 1) {
+    position: sticky;
+    top: 64px;
+    z-index: 15;
+    padding-top: 8px;
+
+    .lateralTope {
+      display: none;
+    }
+  }
+}
+
+.lateralTope {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px;
+}
+
+.chipRol {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: $azul-claro;
+  color: $azul;
+}
+
+.docente .chipRol {
+  background: $verde-claro;
+  color: $verde-oscuro;
+}
+
+.escuela .chipRol {
+  background: $naranja-claro;
+  color: $naranja-oscuro;
+}
+
+.menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 12px;
+  border-radius: $radio-chico;
+  font-size: 15px;
+  font-weight: 600;
+  color: $texto-lateral;
+  text-decoration: none;
+  transition: background 0.15s;
+
+  &:hover {
+    background: $tinta-lateral;
+    color: $fondo;
+  }
+}
+
+.menuActivo,
+.menuActivo:hover {
+  background: $azul;
+  color: $fondo;
+}
+
+.docente .menuActivo {
+  background: $menta;
+  color: $tinta;
+}
+
+.escuela .menuActivo {
+  background: $naranja-claro;
+  color: $tinta;
+}
+
+.badge {
+  font-size: 12px;
+  font-weight: 800;
+  background: $menta;
+  color: $tinta;
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.lateralPie {
+  margin-top: auto;
+  background: $tinta-lateral;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: #9FB0C8;
+
+  strong {
+    font-size: 20px;
+    color: $fondo;
+  }
+}
+
+.principal {
+  padding: 24px 20px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+
+  @media (min-width: $movil) {
+    padding: 28px 40px 48px;
+  }
+}
+
+// ---------- Encabezado de página ----------
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.fecha {
+  display: block;
+  font-size: 14px;
+  color: $gris;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.titulo {
+  margin: 0;
+  font-size: clamp(26px, 3vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.boton {
+  font: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: $radio-chico;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid $borde-fuerte;
+  background: $fondo;
+  color: $tinta;
+}
+
+.botonAzul {
+  background: $azul;
+  border-color: $azul;
+  color: $fondo;
+}
+
+.botonOscuro {
+  background: $tinta;
+  border-color: $tinta;
+  color: $fondo;
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: $azul-claro;
+  color: $azul;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.docente .avatar {
+  background: $verde-claro;
+  color: $verde-oscuro;
+}
+
+// ---------- Próxima clase (alumno) ----------
+.proxima {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg, $tinta 0%, #12336B 60%, $azul 100%);
+  color: $fondo;
+  border-radius: 24px;
+  padding: 26px;
+  display: grid;
+  gap: 24px;
+
+  @media (min-width: 1100px) {
+    grid-template-columns: 1fr 290px;
+    align-items: center;
+    padding: 30px 34px;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    right: -80px;
+    top: -120px;
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(126, 240, 194, 0.35), rgba(126, 240, 194, 0) 70%);
+    pointer-events: none;
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: clamp(24px, 3vw, 30px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+}
+
+.proximaTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: $texto-lateral;
+  font-size: 15px;
+}
+
+.proximaMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.chipMenta {
+  @include chip($menta, $tinta);
+}
+
+.previos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+
+  span {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 6px 10px;
+    border-radius: 8px;
+  }
+}
+
+.proximaAcciones {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.botonBlanco {
+  background: $fondo;
+  color: $tinta;
+  border-radius: 14px;
+  padding: 15px;
+  font-size: 16px;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+}
+
+.botonesFila {
+  display: flex;
+  gap: 8px;
+}
+
+.botonBorde {
+  flex: 1;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: $fondo;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: $radio-chico;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.planB {
+  font-size: 12px;
+  color: #AFC0D8;
+  text-align: center;
+
+  a {
+    color: $fondo;
+  }
+}
+
+// ---------- Grillas y tarjetas ----------
+.grilla3 {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+
+  @media (min-width: 760px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (min-width: 1200px) {
+    grid-template-columns: 1.25fr 1fr 1fr;
+  }
+}
+
+.grilla3Docente {
+  @extend .grilla3;
+
+  @media (min-width: 1200px) {
+    grid-template-columns: 1.1fr 1fr 0.9fr;
+  }
+}
+
+.tarjeta {
+  @include tarjeta;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.tarjetaTitulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+
+  h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  a {
+    font-size: 13px;
+    font-weight: 700;
+    color: $azul;
+    text-decoration: none;
+  }
+}
+
+.chipRojo {
+  @include chip($rojo-claro, #B91C1C);
+}
+
+.chipAmbar {
+  @include chip($ambar-claro, $ambar-oscuro);
+}
+
+.chipAzul {
+  @include chip($azul-claro, $azul);
+}
+
+.chipVerde {
+  @include chip($verde-claro, $verde-oscuro);
+}
+
+.chipGris {
+  @include chip(#EDF0F5, $gris);
+}
+
+.chipVioleta {
+  @include chip($violeta-claro, $violeta);
+}
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.clase {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 14px;
+  background: $fondo-suave;
+}
+
+.calendarioDia {
+  width: 54px;
+  flex-shrink: 0;
+  text-align: center;
+  background: $fondo;
+  border: 1px solid $borde;
+  border-radius: $radio-chico;
+  padding: 6px 0;
+  line-height: 1.2;
+
+  small {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    color: $azul;
+  }
+
+  strong {
+    font-size: 20px;
+  }
+}
+
+.claseTexto {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  strong {
+    font-size: 15px;
+  }
+
+  span {
+    font-size: 13px;
+    color: $gris;
+  }
+}
+
+.accionClase {
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 0;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.accion-hoy {
+  background: $verde-claro;
+  color: $verde-oscuro;
+}
+
+.accion-reprogramar {
+  background: $azul-claro;
+  color: $azul;
+}
+
+.accion-falta {
+  background: #EDF0F5;
+  color: $gris;
+}
+
+.notaAmbar {
+  font-size: 12px;
+  color: $tinta-suave;
+  background: #FFF7E8;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 0;
+}
+
+.tarea {
+  border: 1px solid $borde;
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  strong {
+    font-size: 15px;
+  }
+
+  p {
+    margin: 0;
+    font-size: 13px;
+    color: $gris;
+  }
+}
+
+.estado-urgente {
+  font-size: 12px;
+  font-weight: 800;
+  color: #B91C1C;
+  white-space: nowrap;
+}
+
+.estado-pronto {
+  @extend .estado-urgente;
+  color: #B45309;
+}
+
+.estado-ok {
+  @extend .estado-urgente;
+  color: $verde-oscuro;
+}
+
+.avisoDocente {
+  margin-top: auto;
+  border-top: 1px solid #EDF0F5;
+  padding-top: 14px;
+  font-size: 13px;
+
+  strong {
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  p {
+    margin: 0;
+    color: $tinta-suave;
+    line-height: 1.5;
+  }
+}
+
+.anillo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.anilloGrafico {
+  --p: 58%;
+  width: 86px;
+  height: 86px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: conic-gradient($azul 0 var(--p), $borde var(--p) 100%);
+  display: grid;
+  place-items: center;
+
+  span {
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    background: $fondo;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 18px;
+  }
+}
+
+.anilloDatos {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: $tinta-suave;
+
+  strong {
+    color: $tinta;
+  }
+}
+
+.barra {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+
+  > div:first-child {
+    display: flex;
+    justify-content: space-between;
+  }
+}
+
+.barraFondo {
+  height: 8px;
+  border-radius: 999px;
+  background: #EDF0F5;
+  overflow: hidden;
+
+  span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: $azul;
+  }
+}
+
+.notaVerde {
+  margin: auto 0 0;
+  background: #ECFDF5;
+  border-radius: $radio-chico;
+  padding: 12px;
+  font-size: 13px;
+  color: $verde-oscuro;
+  font-weight: 600;
+}
+
+// ---------- Docente ----------
+.seccionTitulo {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.clasesHoy {
+  display: grid;
+  gap: 16px;
+
+  @media (min-width: 900px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.claseHoy {
+  @include tarjeta;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hora {
+    font-size: 22px;
+    font-weight: 800;
+  }
+
+  strong {
+    font-size: 16px;
+  }
+
+  p {
+    margin: 0;
+    font-size: 13px;
+    color: $gris;
+  }
+}
+
+.claseDestacada {
+  background: $tinta;
+  border-color: $tinta;
+  color: $fondo;
+
+  p {
+    color: $texto-lateral;
+  }
+
+  .boton {
+    background: transparent;
+    color: $fondo;
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+
+  .botonPrincipal {
+    background: $menta;
+    border-color: $menta;
+    color: $tinta;
+  }
+}
+
+.claseBotones {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+
+  .boton {
+    min-height: 42px;
+    font-size: 13px;
+  }
+}
+
+.botonPrincipal {
+  flex: 1;
+  background: $azul-claro;
+  border-color: $azul-claro;
+  color: $azul;
+}
+
+.entrega {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #EDF0F5;
+
+  .iniciales {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: $azul-claro;
+    color: $azul;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  > div {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  strong {
+    font-size: 14px;
+  }
+
+  span {
+    font-size: 12px;
+    color: $gris;
+  }
+
+  .tipo {
+    flex-shrink: 0;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+}
+
+.pedido {
+  border: 1px solid $borde;
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  strong {
+    font-size: 14px;
+  }
+
+  p {
+    margin: 0;
+    font-size: 13px;
+    color: $tinta-suave;
+    line-height: 1.45;
+  }
+
+  small {
+    font-size: 12px;
+    color: $gris;
+  }
+}
+
+.pedidoBotones {
+  display: flex;
+  gap: 6px;
+
+  button {
+    flex: 1;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    border: 0;
+    border-radius: 10px;
+    padding: 9px 6px;
+    cursor: pointer;
+  }
+}
+
+.btnAceptar {
+  background: $verde-claro;
+  color: $verde-oscuro;
+}
+
+.btnOtro {
+  background: $azul-claro;
+  color: $azul;
+}
+
+.btnRechazar {
+  background: #F1F4F8;
+  color: $gris;
+}
+
+.pedidoResuelto {
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #F1F4F8;
+  color: $tinta-suave;
+}
+
+.alerta {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 14px;
+
+  &::before {
+    content: "";
+    width: 8px;
+    flex-shrink: 0;
+    border-radius: 999px;
+  }
+
+  strong {
+    display: block;
+    font-size: 14px;
+  }
+
+  p {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: $tinta-suave;
+    line-height: 1.4;
+  }
+}
+
+.alerta-rojo {
+  background: #FEF2F2;
+
+  &::before {
+    background: #EF4444;
+  }
+}
+
+.alerta-ambar {
+  background: #FFFBEB;
+
+  &::before {
+    background: #F59E0B;
+  }
+}
+
+.alerta-verde {
+  background: #ECFDF5;
+
+  &::before {
+    background: #10B981;
+  }
+}
+
+// ---------- Escuela ----------
+.kpis {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+}
+
+.kpi {
+  @include tarjeta;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  span {
+    font-size: 13px;
+    font-weight: 700;
+    color: $gris;
+  }
+
+  strong {
+    font-size: 30px;
+    letter-spacing: -0.02em;
+  }
+
+  small {
+    font-size: 13px;
+    font-weight: 700;
+    color: $gris;
+  }
+}
+
+.kpiBien {
+  color: #047857 !important;
+}
+
+.grillaEscuela {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+
+  @media (min-width: 1200px) {
+    grid-template-columns: 1.6fr 1fr;
+    align-items: start;
+  }
+}
+
+.columna {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.tablaScroll {
+  overflow-x: auto;
+}
+
+.tabla {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 14px;
+
+  th {
+    text-align: left;
+    font-size: 12px;
+    font-weight: 800;
+    color: $gris;
+    padding: 0 8px 8px;
+    border-bottom: 1px solid #EDF0F5;
+  }
+
+  td {
+    padding: 11px 8px;
+    border-bottom: 1px solid #F1F4F8;
+    vertical-align: middle;
+  }
+
+  td strong {
+    display: block;
+  }
+
+  td small {
+    font-size: 12px;
+    color: $gris;
+  }
+}
+
+.ocupacion {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 140px;
+
+  .barraFondo {
+    flex: 1;
+  }
+
+  b {
+    font-size: 12px;
+    width: 40px;
+  }
+}
+
+.barraLlena span {
+  background: #F59E0B;
+}
+
+.pendiente {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: $radio-chico;
+  background: $fondo-suave;
+
+  > span {
+    font-size: 18px;
+  }
+
+  div {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  strong {
+    font-size: 14px;
+  }
+
+  small {
+    font-size: 12px;
+    color: $gris;
+  }
+
+  a {
+    font-size: 13px;
+    font-weight: 800;
+    color: $azul;
+    text-decoration: none;
+  }
+}
+
+.ingresos {
+  background: $tinta;
+  color: $fondo;
+  border-radius: $radio;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+  }
+}
+
+.barras {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  height: 130px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #9FB0C8;
+  }
+
+  i {
+    width: 100%;
+    border-radius: 8px 8px 4px 4px;
+    background: #2B4C7E;
+  }
+
+  li:last-child i {
+    background: $menta;
+  }
+
+  b {
+    font-size: 12px;
+    color: $texto-lateral;
+  }
+}
+
+.conexiones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  color: $texto-lateral;
+
+  span {
+    background: $tinta-lateral;
+    padding: 6px 10px;
+    border-radius: 8px;
+  }
+
+  span::before {
+    content: "● ";
+    color: $menta;
+  }
+}
+
+// ---------- Reprogramar ----------
+.reprogramar {
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.volver {
+  font-size: 14px;
+  font-weight: 700;
+  color: $azul;
+  text-decoration: none;
+}
+
+.dias {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.horas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.opcion {
+  font: inherit;
+  border: 1px solid $borde;
+  background: $fondo;
+  color: $tinta;
+  border-radius: $radio-chico;
+  padding: 10px 0;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+
+  small {
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  &:disabled {
+    background: #F1F4F8;
+    color: #A5B0C0;
+    cursor: not-allowed;
+  }
+}
+
+.opcionDia {
+  font-size: 17px;
+}
+
+.opcionElegida,
+.opcionElegida:hover {
+  background: $azul;
+  border-color: $azul;
+  color: $fondo;
+}
+
+.campo {
+  font: inherit;
+  font-size: 14px;
+  width: 100%;
+  border: 1px solid $borde-fuerte;
+  border-radius: $radio-chico;
+  padding: 12px 14px;
+  background: $fondo;
+  color: $tinta;
+}
+
+.etiqueta {
+  font-size: 14px;
+  font-weight: 800;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.ayuda {
+  margin: 0;
+  font-size: 12px;
+  color: $gris;
+}
+
+.botonGrande {
+  @extend .boton;
+  min-height: 52px;
+  font-size: 15px;
+  width: 100%;
+}
+
+.botonTextoRojo {
+  font: inherit;
+  background: none;
+  border: 0;
+  color: #B91C1C;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.exito {
+  @include tarjeta;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 36px 28px;
+
+  h1 {
+    margin: 0;
+    font-size: 26px;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    margin: 0;
+    color: $tinta-suave;
+    line-height: 1.5;
+  }
+}
+
+.exitoIcono {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: $menta;
+  display: grid;
+  place-items: center;
+  font-size: 38px;
+  font-weight: 800;
+}
+
+.resumen {
+  width: 100%;
+  text-align: left;
+  border: 1px solid $borde;
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  span {
+    color: $gris;
+  }
+
+  s {
+    color: #8794A7;
+  }
+}
+
+// ---------- Selector de rol ----------
+.entrada {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 40px 20px;
+  background:
+    radial-gradient(circle at 85% 10%, rgba(126, 240, 194, 0.25), transparent 40%),
+    radial-gradient(circle at 10% 90%, rgba(29, 78, 216, 0.35), transparent 45%),
+    $tinta;
+  color: $fondo;
+}
+
+.entradaCaja {
+  width: 100%;
+  max-width: 920px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  text-align: center;
+
+  h1 {
+    margin: 0;
+    font-size: clamp(30px, 4vw, 44px);
+    letter-spacing: -0.03em;
+  }
+
+  > p {
+    margin: 0 auto;
+    max-width: 560px;
+    color: $texto-invertido;
+  }
+
+  .logo {
+    justify-content: center;
+  }
+}
+
+.roles {
+  display: grid;
+  gap: 16px;
+
+  @media (min-width: 760px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.rolTarjeta {
+  background: $fondo;
+  color: $tinta;
+  border-radius: $radio;
+  padding: 24px;
+  text-align: left;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.15s, box-shadow 0.15s;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+  }
+
+  strong {
+    font-size: 20px;
+  }
+
+  p {
+    margin: 0;
+    font-size: 14px;
+    color: $tinta-suave;
+    line-height: 1.5;
+  }
+
+  span:last-child {
+    margin-top: auto;
+    padding-top: 8px;
+    font-weight: 800;
+    color: $azul;
+  }
+}
+
+.volverSitio {
+  color: $texto-invertido;
+  font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rolTarjeta,
+  .menuItem {
+    transition: none;
+  }
+}
