@@ -292,7 +292,7 @@ export function Footer() {
           </div>
           <div>
             <strong>Alumnos</strong>
-            <a href="#aula">Ingresar a mi aula</a>
+            <a href="/plataforma">Ingresar a mi aula</a>
             <a href="#empezar">Prueba de nivel</a>
             <a href="#ayuda">Ayuda</a>
           </div>
@@ -304,7 +304,7 @@ export function Footer() {
         </div>
         <div className={s.footerLegal}>
           <span>© 2026 Parliamo</span>
-          <span>Diseño y desarrollo: Graciela Barberi</span>
+          <span>Diseño y desarrollo: Graciela Barberi · <a href="/caso-de-estudio">Caso de estudio</a></span>
         </div>
       </div>
     </footer>

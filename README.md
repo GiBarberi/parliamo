@@ -6,6 +6,8 @@ Proyecto de portfolio de **Graciela Barberi** (diseño y desarrollo).
 
 **🌐 Sitio publicado:** https://parliamo-bay.vercel.app/
 
+**📄 Caso de estudio:** https://parliamo-bay.vercel.app/caso-de-estudio
+
 ## Stack
 
 - [Next.js](https://nextjs.org) 16 (App Router) + React 19 + TypeScript

@@ -1,0 +1,414 @@
+@use "../../styles/tokens" as *;
+
+.pagina {
+  background: $fondo;
+  color: $tinta;
+}
+
+.contenedor {
+  @include contenedor;
+}
+
+.barra {
+  border-bottom: 1px solid $borde;
+
+  .contenedor {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-block: 18px;
+  }
+
+  a {
+    color: $tinta;
+    text-decoration: none;
+    font-weight: 700;
+  }
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 800;
+
+  span {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: $tinta;
+    color: $fondo;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+  }
+}
+
+.portada {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(126, 240, 194, 0.25), transparent 40%),
+    radial-gradient(circle at 10% 100%, rgba(29, 78, 216, 0.4), transparent 45%),
+    $tinta;
+  color: $fondo;
+  padding-block: 72px 0;
+  overflow: hidden;
+
+  h1 {
+    margin: 12px 0 18px;
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    max-width: 900px;
+  }
+
+  p {
+    margin: 0;
+    max-width: 680px;
+    font-size: 18px;
+    line-height: 1.55;
+    color: $texto-invertido;
+  }
+}
+
+.etiqueta {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $menta;
+}
+
+.ficha {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  margin: 40px 0 0;
+  padding: 24px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+
+  dt {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $texto-invertido;
+  }
+
+  dd {
+    margin: 6px 0 0;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+}
+
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: $radio-chico;
+  font-weight: 800;
+  text-decoration: none;
+  background: $menta;
+  color: $tinta;
+}
+
+.botonBorde {
+  @extend .boton;
+  background: transparent;
+  color: $fondo;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.capturaPortada {
+  margin-top: 48px;
+  border-radius: 18px 18px 0 0;
+  overflow: hidden;
+  box-shadow: 0 -10px 60px rgba(0, 0, 0, 0.35);
+  line-height: 0;
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+.seccion {
+  padding-block: 80px;
+  border-bottom: 1px solid $borde;
+}
+
+.seccionSuave {
+  @extend .seccion;
+  background: $fondo-suave;
+}
+
+.dosColumnas {
+  display: grid;
+  gap: 32px;
+
+  @media (min-width: 960px) {
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 64px;
+  }
+}
+
+.numero {
+  font-size: 13px;
+  font-weight: 800;
+  color: $azul;
+  letter-spacing: 0.08em;
+}
+
+.titulo {
+  margin: 8px 0 0;
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.texto {
+  font-size: 17px;
+  line-height: 1.65;
+  color: $tinta-suave;
+
+  p {
+    margin: 0 0 16px;
+  }
+
+  strong {
+    color: $tinta;
+  }
+}
+
+.lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 14px;
+
+  li {
+    padding-left: 28px;
+    position: relative;
+  }
+
+  li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    background: $menta;
+  }
+}
+
+.pasos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  counter-reset: paso;
+
+  li {
+    counter-increment: paso;
+    background: $fondo;
+    border: 1px solid $borde;
+    border-radius: $radio;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  li::before {
+    content: counter(paso, decimal-leading-zero);
+    font-size: 13px;
+    font-weight: 800;
+    color: $azul;
+  }
+
+  strong {
+    font-size: 17px;
+  }
+
+  span {
+    font-size: 15px;
+    line-height: 1.55;
+    color: $tinta-suave;
+  }
+}
+
+.galeria {
+  display: grid;
+  gap: 24px;
+  margin-top: 40px;
+
+  @media (min-width: 900px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.figura {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    border: 1px solid $borde;
+  }
+
+  figcaption {
+    font-size: 15px;
+    line-height: 1.5;
+    color: $tinta-suave;
+
+    strong {
+      color: $tinta;
+    }
+  }
+}
+
+.movil {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 40px;
+
+  .figura {
+    width: min(100%, 300px);
+  }
+
+  img {
+    border-radius: 28px;
+    border: 6px solid $tinta;
+  }
+}
+
+.decisiones {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  margin-top: 40px;
+}
+
+.decision {
+  border: 1px solid $borde;
+  border-radius: $radio;
+  padding: 24px;
+  background: $fondo;
+
+  h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+  }
+
+  p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: $tinta-suave;
+  }
+}
+
+.tecnologia {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  margin: 0;
+
+  div {
+    border: 1px solid $borde;
+    border-radius: $radio-chico;
+    padding: 16px 18px;
+    background: $fondo;
+  }
+
+  dt {
+    font-weight: 800;
+  }
+
+  dd {
+    margin: 4px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: $tinta-suave;
+  }
+}
+
+.cifras {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  margin: 40px 0 0;
+
+  div {
+    border-left: 3px solid $menta;
+    padding-left: 16px;
+  }
+
+  dt {
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  dd {
+    margin: 4px 0 0;
+    color: $tinta-suave;
+    line-height: 1.5;
+  }
+}
+
+.cierre {
+  background: $tinta;
+  color: $fondo;
+  padding-block: 72px;
+  text-align: center;
+
+  h2 {
+    margin: 0 0 12px;
+    font-size: clamp(28px, 3vw, 40px);
+    letter-spacing: -0.03em;
+  }
+
+  p {
+    margin: 0 auto;
+    max-width: 600px;
+    color: $texto-invertido;
+    line-height: 1.6;
+  }
+
+  .botones {
+    justify-content: center;
+  }
+}
+
+.cuentas {
+  margin-top: 18px;
+  font-size: 14px;
+  color: $texto-invertido;
+
+  code {
+    color: $menta;
+  }
+}
