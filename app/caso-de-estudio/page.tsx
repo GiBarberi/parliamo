@@ -54,7 +54,7 @@ const tecnologia = [
   { t: "Next.js 16 y React 19", d: "App Router, páginas estáticas y componentes de cliente donde hay interacción." },
   { t: "TypeScript", d: "Datos y componentes tipados en todo el proyecto." },
   { t: "Sass con CSS Modules", d: "Tokens de diseño, mixins y estilos aislados por componente." },
-  { t: "Vercel", d: "Publicación automática con cada cambio en GitHub." },
+  { t: "Vercel", d: "Publicación automática con cada cambio." },
   { t: "Accesibilidad", d: "HTML semántico, foco visible, diálogos nativos y revisión con axe-core." },
   { t: "Integraciones previstas", d: "Google Calendar API y Microsoft Graph para crear las reuniones de cada grupo." },
 ];
