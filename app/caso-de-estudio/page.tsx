@@ -83,7 +83,6 @@ export default function CasoDeEstudio() {
             <div className={s.botones}>
               <Link href="/plataforma" className={s.boton}>Probar la plataforma</Link>
               <Link href="/" className={s.botonBorde}>Ver el sitio</Link>
-              <a href="https://github.com/GiBarberi/parliamo" className={s.botonBorde} target="_blank" rel="noopener noreferrer">Código en GitHub</a>
             </div>
             <dl className={s.ficha}>
               <div><dt>Proyecto</dt><dd>Propio, para portfolio</dd></div>
@@ -236,7 +235,6 @@ export default function CasoDeEstudio() {
             </p>
             <div className={s.botones}>
               <Link href="/plataforma" className={s.boton}>Entrar a la plataforma</Link>
-              <a href="https://github.com/GiBarberi/parliamo" className={s.botonBorde} target="_blank" rel="noopener noreferrer">Ver el código</a>
             </div>
           </div>
         </section>
